@@ -3,9 +3,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     app_name: str= "Enterprise Document Intelligence"
-    environment: str= "Development"
+    environment: str= "development"
     debug: bool = True
     api_version: str = "v1"
+    database_url: str
 
     model_config=SettingsConfigDict(
         env_file=".env",
