@@ -2,7 +2,7 @@ import uuid
 
 from datetime import datetime , timezone
 
-from sqlalchemy import DateTime, String
+from sqlalchemy import DateTime, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -24,6 +24,10 @@ class Document(Base):
         String(255),
         nullable=False
         )
+    extracted_text: Mapped[str | None] = mapped_column(
+    Text,
+    nullable=True,
+    )
     status: Mapped[str] = mapped_column(
         String(50),
         nullable=False,
@@ -35,3 +39,4 @@ class Document(Base):
         default=lambda: datetime.now(timezone.utc),
         nullable=False
     )
+

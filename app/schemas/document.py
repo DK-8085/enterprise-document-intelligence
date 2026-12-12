@@ -8,8 +8,7 @@ from typing import Literal
 
 ContentType = Literal[
     "application/pdf",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "text/plain"
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 ]
 
 

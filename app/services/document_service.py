@@ -8,14 +8,21 @@ from app.db.models.document import Document
 from app.schemas.document import DocumentCreate, DocumentUpdate
 
 
-def create_document(db: Session, document_data: DocumentCreate) -> Document:
+def create_document(
+    db: Session,
+    document_data: DocumentCreate,
+    extracted_text: str | None = None,
+) -> Document:
     document = Document(
         filename=document_data.filename,
         content_type=document_data.content_type,
+        extracted_text=extracted_text,
     )
+
     db.add(document)
     db.commit()
     db.refresh(document)
+
     return document
 
 

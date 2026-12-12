@@ -21,6 +21,7 @@ env/
 .pytest_cache/
 .coverage
 htmlcov/
+INFO:     127.
 
 # IDE
 .idea/
@@ -42,3 +43,6 @@ Thumbs.db
 *.swo
 *.kate-swp
 .*.kate-swp
+
+#folder
+storage/documents/
